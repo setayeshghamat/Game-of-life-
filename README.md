@@ -1,56 +1,79 @@
-Le **jeu de la vie** est un automate cellulaire dont les règles ont été définies par J. Conway en 1970. L'état de l'automate à l'étape n est uniquement fonction de son état à l'étape n − 1. L'évolution de l'état d'une cellule dépend de l'état de ses 8 plus proches voisins. Dans l'automate de Conway, les règles sont les suivantes :
+# 🧬 Jeu de la Vie – Automate Cellulaire de Conway
 
-Une cellule vide à l'étape n − 1 et ayant exactement 3 voisins sera occupée à l'étape suivante. (naissance liée à un environnement optimal)
-Une cellule occupée à l'étape n − 1 et ayant 2 ou 3 voisins sera maintenue à l'étape n sinon elle est vidée. (destruction par désertification ou surpopulation) C'est l'analogie entre ces règles et certains critères d'évolution de populations de bactéries qui a conduit à donner à cet automate le nom de jeu de la vie.(1)
-
-Voici les règles du lancement des fonctionnements du projet jeu de la vie:
-
-Lancement en mode texte:
-
-`make MODE=TEXTE
-`
-
-`./bin/main grilles/grille(votre grille préférée).txt
-`
-
-Plus en détail:
-
-La touche "entrée" pour évoluer la grille
-
-La touche 'c' pour activer ou désactiver la mode cyclique/non-cyclique
-
-La touche 'v' pour activer ou désactiver le vieillissement
-
-La touche 'o' pour activer l'oscillation
-
-La touche 'n' pour parcourrir une nouvelle grille
-
-La touche 'q' pour quitter le jeu
-
-Lancement en mode graphique:
-
-`make
-`
-
-`./bin/main grilles/grille(votre grille préférée).txt
-`
-
-Plus en détail:
-
-Un clic droit de souris quitte le jeu
-
-Un clic gauche de souris dans la fenêtre fasse évoluer la grille
-
-La touche 'c' pour activer ou désactiver la mode cyclique/non-cyclique
-
-La touche 'o' pour activer l'oscillation
-
-La touche 'n' pour parcourrir une nouvelle grille
-
-Lors de changement de mode sur le terminal, il faut d'abord saisir la commande make clean pour qu'on puisse recompiler le projet avec la nouvelle mode.
+Le **Jeu de la Vie** est un automate cellulaire inventé par John Conway en 1970. Il simule l'évolution d'une population de cellules sur une grille en suivant des règles simples, inspirées de phénomènes biologiques comme la croissance bactérienne.
 
 
-Ressources :
+## 🔁 Règles du Jeu
 
-    http://ressources.univ-lemans.fr/AccesLibre/UM/Pedago/physique/02/recre/conway.html
+L’état d’une cellule à l’étape `n` dépend uniquement de l’état de ses **8 voisins** à l’étape `n - 1` :
 
+* **Naissance** : Une cellule morte avec **exactement 3 voisins vivants** devient vivante à l’étape suivante.
+* **Survie** : Une cellule vivante avec **2 ou 3 voisins vivants** reste vivante.
+* **Mort** :
+
+  * Moins de 2 voisins : **mort par isolement**.
+  * Plus de 3 voisins : **mort par surpopulation**.
+
+
+## ⚙️ Lancement du Projet
+
+### Mode Texte
+
+#### Compilation :
+
+```bash
+make MODE=TEXTE
+```
+
+#### Exécution :
+
+```bash
+./bin/main grilles/grille(votre_grille).txt
+```
+
+#### Commandes clavier :
+
+* `Entrée` : faire évoluer la grille d'une génération.
+* `c` : activer/désactiver le **mode cyclique** (les bords de la grille sont connectés).
+* `v` : activer/désactiver le **vieillissement** des cellules.
+* `o` : activer/désactiver la **détection d'oscillation**.
+* `n` : charger une **nouvelle grille**.
+* `q` : quitter le jeu.
+
+
+### Mode Graphique
+
+#### Compilation :
+
+```bash
+make
+```
+
+#### Exécution :
+
+```bash
+./bin/main grilles/grille(votre_grille).txt
+```
+
+#### Interactions :
+
+* **Clic gauche** : faire évoluer la grille.
+* **Clic droit** : quitter le jeu.
+* `c`, `o`, `n` : mêmes fonctions que dans le mode texte.
+
+
+## 🔄 Changement de Mode
+
+Avant de changer de mode (texte ↔ graphique), vous devez **nettoyer le projet** :
+
+```bash
+make clean
+```
+
+Ensuite, recompilez avec l’option appropriée (`make` ou `make MODE=TEXTE`).
+
+
+## 🔗 Ressource Supplémentaire
+
+Pour en savoir plus sur le Jeu de la Vie :
+[Jeu de la Vie – Université du Mans](http://ressources.univ-lemans.fr/AccesLibre/UM/Pedago/physique/02/recre/conway.html)
